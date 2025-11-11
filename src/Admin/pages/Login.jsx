@@ -1,5 +1,6 @@
 import './Login.css';
 import { useState } from 'react';
+import bgImage from "../media/login-background.jpg"; 
 
 function Login() {
   const [email, setEmail] = useState("");
@@ -13,7 +14,7 @@ function Login() {
   };
 
   return (
-    <div className="login-container">
+    <div className="login-container"  style={{ backgroundImage: `url(${bgImage})` }}>
       <form className="login-box" onSubmit={handleSubmit}>
         <h2>Login to TaskBrisk</h2>
 

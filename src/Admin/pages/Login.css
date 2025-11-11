@@ -1,39 +1,57 @@
+
 .login-container {
-  display: flex;
-  justify-content: center;
-  align-items: center;
   height: 100vh;
-  background: #edf2f4;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
 }
 
+/* Clean white login box */
 .login-box {
-  background: #fff;
-  padding: 30px;
-  border-radius: 10px;
-  box-shadow: 0 0 10px rgba(0,0,0,0.1);
-  width: 300px;
+  background: #ffffff;
+  padding: 35px;
+  width: 380px;
+  border-radius: 12px;
+  border: 1px solid #e5e5e5;
+  box-shadow: 0 0 15px rgba(0,0,0,0.1);
   text-align: center;
+  color: #000;
+  backdrop-filter: blur(2px);
 }
 
+/* Heading */
 .login-box h2 {
   margin-bottom: 20px;
+  font-weight: bold;
 }
 
+/* Input fields */
 .login-box input {
   width: 100%;
-  padding: 10px;
-  margin: 8px 0;
+  padding: 12px;
+  margin: 10px 0;
   border: 1px solid #ccc;
-  border-radius: 5px;
+  border-radius: 6px;
+  background: #fff;
+  color: #000;
+  outline: none;
+  font-size: 14px;
 }
 
+/* Submit button */
 .login-box button {
   width: 100%;
-  background: #2b2d42;
-  color: white;
-  padding: 10px;
+  padding: 12px;
+  margin-top: 10px;
   border: none;
-  border-radius: 5px;
+  border-radius: 6px;
+  background: #2b2d42;
+  color: #fff;
+  font-size: 16px;
   cursor: pointer;
 }
 
@@ -41,6 +59,7 @@
   background: #1e2133;
 }
 
+/* Links below login */
 .login-links {
   margin-top: 15px;
   font-size: 14px;
@@ -49,6 +68,7 @@
 .login-links a {
   color: #2b2d42;
   text-decoration: none;
+  font-weight: 500;
 }
 
 .login-links a:hover {
