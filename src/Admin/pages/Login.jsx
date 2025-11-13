@@ -6,12 +6,39 @@ function Login() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
 
-  const handleSubmit = (e) => {
-    e.preventDefault();
-    console.log("Email:", email);
-    console.log("Password:", password);
-    alert("Login Submitted");
-  };
+  const handleSubmit = async (e) => {
+  e.preventDefault();
+
+  try {
+    const res = await fetch("http://localhost:8000/api/member/user-login/", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({
+        email: email,
+        password: password
+      })
+    });
+
+    const data = await res.json();
+
+    if (res.ok) {
+      // login successful
+      console.log("Success:", data);
+      alert(data.message || "Login successful");
+      // OPTIONAL: redirect user to dashboard
+      // window.location.href = "/dashboard";
+    } else {
+      // backend returned an error
+      console.log("Error:", data);
+      alert(data.error || "Login failed");
+    }
+  } catch (err) {
+    console.error("Network error:", err);
+    alert("Network error — check backend is running");
+  }
+};
 
   return (
     <div className="login-container"  style={{ backgroundImage: `url(${bgImage})` }}>
