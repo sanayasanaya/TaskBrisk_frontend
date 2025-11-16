@@ -74,3 +74,23 @@
 .login-links a:hover {
   text-decoration: underline;
 }
+
+.password-wrapper input {
+  padding-right: 12px !important;
+}
+input[type="password"]::-ms-reveal,
+input[type="password"]::-ms-clear,
+input[type="password"]::-webkit-textfield-decoration-container {
+  display: none !important;
+}
+
+input[type="password"]::-webkit-credentials-auto-fill-button {
+  visibility: hidden !important;
+  display: none !important;
+}
+input[type="password"],
+input[type="text"],
+input[type="email"] {
+  background-image: none !important;
+}
+
