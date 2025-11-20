@@ -1,6 +1,6 @@
-import "./Login.css";
+import "../../style/auth.css";
 import { useState } from "react";
-import bgImage from "../media/login-background.jpg";
+import bgImage from "../../asets/login-background.png";
 import { apiPost } from "../../utils/api";
 import { FaEye, FaEyeSlash } from "react-icons/fa";
 
@@ -45,7 +45,6 @@ function Register() {
         alert(data.error || "Registration failed");
       }
     } catch (err) {
-      console.error("Network error:", err);
       alert("Backend not reachable");
     } finally {
       setLoading(false);
@@ -58,26 +57,27 @@ function Register() {
       style={{ backgroundImage: `url(${bgImage})` }}
     >
       <form className="login-box" onSubmit={handleSubmit}>
-        <h2>Create your TaskBrisk Account</h2>
+        <h2>Join TaskBrisk</h2>
 
-        <input
+        <div className="input-wrapper">
+          <input
           type="text"
           placeholder="Enter full name"
           value={name}
           onChange={(e) => setName(e.target.value)}
           required
-        />
+          />
+          <input
+            type="email"
+            placeholder="Enter email"
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+            required
+          />
+        </div>
 
-        <input
-          type="email"
-          placeholder="Enter email"
-          value={email}
-          onChange={(e) => setEmail(e.target.value)}
-          required
-        />
-
-        {/* Password Field */}
-        <div className="password-wrapper" style={{ position: "relative" }}>
+        {/* Password */}
+        <div className="password-wrapper">
           <input
             type={showPassword ? "text" : "password"}
             placeholder="Enter password"
@@ -87,23 +87,15 @@ function Register() {
           />
 
           <span
+            className="eye-icon"
             onClick={() => setShowPassword(!showPassword)}
-            style={{
-              position: "absolute",
-              right: "12px",
-              top: "50%",
-              transform: "translateY(-50%)",
-              cursor: "pointer",
-              fontSize: "18px",
-              color: "#444",
-            }}
           >
             {showPassword ? <FaEyeSlash /> : <FaEye />}
           </span>
         </div>
 
-        {/* Confirm Password Field */}
-        <div className="password-wrapper" style={{ position: "relative" }}>
+        {/* Confirm Password */}
+        <div className="password-wrapper">
           <input
             type={showConfirmPassword ? "text" : "password"}
             placeholder="Confirm password"
@@ -113,16 +105,8 @@ function Register() {
           />
 
           <span
+            className="eye-icon"
             onClick={() => setShowConfirmPassword(!showConfirmPassword)}
-            style={{
-              position: "absolute",
-              right: "12px",
-              top: "50%",
-              transform: "translateY(-50%)",
-              cursor: "pointer",
-              fontSize: "18px",
-              color: "#444",
-            }}
           >
             {showConfirmPassword ? <FaEyeSlash /> : <FaEye />}
           </span>

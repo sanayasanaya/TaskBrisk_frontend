@@ -1,10 +1,8 @@
-import "./Login.css";
+import "../../style/auth.css";
 import { useState } from "react";
-import bgImage from "../media/login-background.jpg";
+import bgImage from "../../asets/login-background.png";
 import { apiPost } from "../../utils/api";
 import { FaEye, FaEyeSlash } from "react-icons/fa";
-
-
 
 function Login() {
   const [email, setEmail] = useState("");
@@ -23,29 +21,20 @@ function Login() {
     try {
       setLoading(true);
 
-      const { ok, data } = await apiPost(
-        "/api/member/user-login/",
-        {
-          email,
-          password,
-        }
-      );
+      const { ok, data } = await apiPost("/api/member/user-login/", {
+        email,
+        password,
+      });
 
       if (ok) {
-        console.log("Success:", data);
-
         if (data.token) localStorage.setItem("token", data.token);
         if (data.user) localStorage.setItem("user", JSON.stringify(data.user));
-
         alert(data.message || "Login successful");
-
         window.location.href = "/";
       } else {
-        console.log("Error:", data);
         alert(data.error || "Login failed");
       }
     } catch (err) {
-      console.error("Network error:", err);
       alert("Network error — backend not reachable");
     } finally {
       setLoading(false);
@@ -60,40 +49,30 @@ function Login() {
       <form className="login-box" onSubmit={handleSubmit}>
         <h2>Login to TaskBrisk</h2>
 
-        <input
-          type="email"
-          placeholder="Enter email"
-          value={email}
-          onChange={(e) => setEmail(e.target.value)}
-          required
-        />
+        <div className="input-wrapper">
+          <input
+            type="email"
+            placeholder="Enter email"
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+            required
+          />
+        </div>
 
-        <div className="password-wrapper" style={{ position: "relative" }}>
+        {/* Password */}
+        <div className="password-wrapper">
           <input
             type={showPassword ? "text" : "password"}
             placeholder="Enter password"
             value={password}
             onChange={(e) => setPassword(e.target.value)}
             required
-            style={{ width: "100%" }}
           />
 
-          <span
-            onClick={() => setShowPassword(!showPassword)}
-            style={{
-              position: "absolute",
-              right: "12px",
-              top: "50%",
-              transform: "translateY(-50%)",
-              cursor: "pointer",
-              fontSize: "18px",
-              color: "#444",
-            }}
-          >
+          <span className="eye-icon" onClick={() => setShowPassword(!showPassword)}>
             {showPassword ? <FaEyeSlash /> : <FaEye />}
           </span>
         </div>
-
 
 
         <button type="submit" disabled={loading}>
@@ -101,7 +80,7 @@ function Login() {
         </button>
 
         <div className="login-links">
-          <a href="/">Forgot Password?</a>
+          <a href="/forgot-password">Forgot Password?</a>
           <p>
             Don't have an account? <a href="/register">Sign Up</a>
           </p>
