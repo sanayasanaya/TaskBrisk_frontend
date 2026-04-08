@@ -1,8 +1,8 @@
-import "../../style/auth.css";
+import "../style/auth.css";
 import { useState } from "react";
 import { useParams } from "react-router-dom";
-import { apiPost } from "../../utils/api";
-import bgImage from "../../asets/login-background.png";
+import { apiPost } from "../api/api";
+import bgImage from "../assets/login-background.png";
 import { FaEye, FaEyeSlash } from "react-icons/fa";
 
 export default function ResetPassword() {

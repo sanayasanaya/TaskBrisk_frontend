@@ -1,14 +1,16 @@
-import "../../style/auth.css";
+import "../style/auth.css";
 import { useState } from "react";
-import bgImage from "../../asets/login-background.png";
-import { apiPost } from "../../utils/api";
+import bgImage from "../assets/login-background.png";
+import { apiPost } from "../api/api";
 import { FaEye, FaEyeSlash } from "react-icons/fa";
+import { useNavigate } from "react-router-dom";
 
 function Login() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
   const [loading, setLoading] = useState(false);
+  const navigate = useNavigate();
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -30,7 +32,7 @@ function Login() {
         if (data.token) localStorage.setItem("token", data.token);
         if (data.user) localStorage.setItem("user", JSON.stringify(data.user));
         alert(data.message || "Login successful");
-        window.location.href = "/";
+        navigate("/dashboard");
       } else {
         alert(data.error || "Login failed");
       }
@@ -76,7 +78,7 @@ function Login() {
 
 
         <button type="submit" disabled={loading}>
-          {loading ? "Signing in..." : "Login"}
+          {loading ? "Login..." : "Login"}
         </button>
 
         <div className="login-links">

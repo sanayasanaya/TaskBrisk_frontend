@@ -1,7 +1,7 @@
-import "../../style/auth.css";
+import "../style/auth.css";
 import { useState } from "react";
-import bgImage from "../../asets/login-background.png";
-import { apiPost } from "../../utils/api";
+import bgImage from "../assets/login-background.png";
+import { apiPost } from "../api/api";
 import { FaEye, FaEyeSlash } from "react-icons/fa";
 
 function Register() {
@@ -113,7 +113,7 @@ function Register() {
         </div>
 
         <button type="submit" disabled={loading}>
-          {loading ? "Registering..." : "Sign Up"}
+          {loading ? "Signup.." : "Sign Up"}
         </button>
 
         <div className="login-links">
