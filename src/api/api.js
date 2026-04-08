@@ -16,6 +16,18 @@ api.interceptors.request.use((config) => {
   return config;
 });
 
+api.interceptors.response.use(
+  (response) => response,
+  (error) => {
+    if (error.response?.status === 401) {
+      localStorage.removeItem("token");
+      localStorage.removeItem("user");
+      window.location.href = "/";
+    }
+    return Promise.reject(error);
+  }
+);
+
 export const apiPost = async (url, data) => {
   try {
     const res = await api.post(url, data);
@@ -41,5 +53,5 @@ export const apiGet = async (url) => {
 };
 
 export const HOME_API = async (body) => {
-  return apiPost("/home/", body);
+  return apiGet("/api/member/home/");  
 };
