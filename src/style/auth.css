@@ -18,7 +18,7 @@
   border-radius: 12px;
   border: 1px solid #e5e5e5;
   box-shadow: 0 0 15px rgba(0,0,0,0.1);
-  color: #2B2D42;
+  color: #059669;
   text-align: center;
 }
 
@@ -70,7 +70,7 @@
   transform: translateY(-50%);
   cursor: pointer;
   font-size: 18px;
-  color: #444;
+  color: #007852;
 }
 
 
@@ -91,14 +91,14 @@ input[type="password"]::-webkit-credentials-auto-fill-button {
   margin-top: 12px;
   border: none;
   border-radius: 6px;
-  background: #2b2d42;
+  background: #047853;
   color: white;
   font-size: 16px;
   cursor: pointer;
 }
 
 .login-box button:hover {
-  background: #1e2133;
+  background: #059669;
 }
 
 /* Links */
@@ -108,7 +108,7 @@ input[type="password"]::-webkit-credentials-auto-fill-button {
 }
 
 .login-links a {
-  color: #2b2d42;
+  color: #059669;
   text-decoration: none;
   font-weight: 500;
 }
