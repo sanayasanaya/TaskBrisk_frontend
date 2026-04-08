@@ -138,3 +138,11 @@ input[type="password"]::-webkit-credentials-auto-fill-button {
     padding: 10px;
   }
 }
+
+
+.error-text {
+  color: #f50000;
+  margin-top: 10px;
+  font-size: 14px;
+  text-align: center;
+}

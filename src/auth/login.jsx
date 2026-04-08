@@ -10,34 +10,58 @@ function Login() {
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
   const [loading, setLoading] = useState(false);
+  const [error, setError] = useState("");
   const navigate = useNavigate();
 
   const handleSubmit = async (e) => {
     e.preventDefault();
 
     if (!email || !password) {
-      alert("Enter email & password");
+      setError("Enter email & password");
       return;
     }
 
+    localStorage.removeItem("token");
+    localStorage.removeItem("user");
+
     try {
       setLoading(true);
+      setError("");
 
-      const { ok, data } = await apiPost("/api/member/user-login/", {
-        email,
-        password,
+      const response = await apiPost("/api/member/user-login/", {
+        email: email.trim(),       // spaces remove karta hai
+        password: password.trim(), //  spaces remove karta hai
       });
 
-      if (ok) {
-        if (data.token) localStorage.setItem("token", data.token);
-        if (data.user) localStorage.setItem("user", JSON.stringify(data.user));
-        alert(data.message || "Login successful");
-        navigate("/dashboard");
+      console.log("FULL RESPONSE:", JSON.stringify(response, null, 2));
+
+      if (response.ok) {
+        // response.data mein actual backend data hai
+        const token = response.data?.access || response.data?.token;
+        const userData = response.data?.user;
+
+        if (token) {
+          localStorage.setItem("token", token);
+          if (userData) {
+            localStorage.setItem("user", JSON.stringify(userData));
+          }
+          navigate("/dashboard");
+        } else {
+          setError("Token nahi mila. Backend check karo.");
+        }
       } else {
-        alert(data.error || "Login failed");
+        // Backend ne error diya
+        setError(
+          response.data?.error ||
+          response.data?.detail ||
+          response.data?.message ||
+          "Invalid credentials"
+        );
       }
+
     } catch (err) {
-      alert("Network error — backend not reachable");
+      console.log("CATCH ERROR:", err);
+      setError("Server error. Try again.");
     } finally {
       setLoading(false);
     }
@@ -61,7 +85,6 @@ function Login() {
           />
         </div>
 
-        {/* Password */}
         <div className="password-wrapper">
           <input
             type={showPassword ? "text" : "password"}
@@ -70,16 +93,19 @@ function Login() {
             onChange={(e) => setPassword(e.target.value)}
             required
           />
-
-          <span className="eye-icon" onClick={() => setShowPassword(!showPassword)}>
+          <span
+            className="eye-icon"
+            onClick={() => setShowPassword(!showPassword)}
+          >
             {showPassword ? <FaEyeSlash /> : <FaEye />}
           </span>
         </div>
 
-
         <button type="submit" disabled={loading}>
-          {loading ? "Login..." : "Login"}
+          {loading ? "Logging in..." : "Login"}
         </button>
+
+        {error && <p className="error-text">{error}</p>}
 
         <div className="login-links">
           <a href="/forgot-password">Forgot Password?</a>
